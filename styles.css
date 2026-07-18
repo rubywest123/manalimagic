@@ -1,0 +1,290 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Explore Manali — luxury mountain design system.
+ * Palette: Snow White, Ice Blue, Emerald, Deep Forest, Charcoal, Sunset Orange.
+ * Dark-first (mountain twilight) with rich gradients, glass surfaces & glows.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand palette */
+  --color-snow: var(--snow);
+  --color-ice: var(--ice);
+  --color-ice-deep: var(--ice-deep);
+  --color-emerald: var(--emerald);
+  --color-forest: var(--forest);
+  --color-charcoal: var(--charcoal);
+  --color-sunset: var(--sunset);
+  --color-sunset-glow: var(--sunset-glow);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Base surfaces — deep twilight */
+  --background: oklch(0.16 0.025 240);
+  --foreground: oklch(0.98 0.008 220);
+  --card: oklch(0.2 0.03 240 / 0.6);
+  --card-foreground: oklch(0.98 0.008 220);
+  --popover: oklch(0.18 0.03 240);
+  --popover-foreground: oklch(0.98 0.008 220);
+
+  /* Primary = ice blue */
+  --primary: oklch(0.82 0.11 220);
+  --primary-foreground: oklch(0.16 0.025 240);
+
+  /* Secondary = emerald */
+  --secondary: oklch(0.58 0.13 158);
+  --secondary-foreground: oklch(0.98 0.008 220);
+
+  --muted: oklch(0.28 0.02 240);
+  --muted-foreground: oklch(0.72 0.02 220);
+
+  --accent: oklch(0.72 0.16 45);
+  --accent-foreground: oklch(0.16 0.025 240);
+
+  --destructive: oklch(0.62 0.22 27);
+  --destructive-foreground: oklch(0.98 0.008 220);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.82 0.11 220 / 60%);
+
+  /* Brand tokens */
+  --snow: oklch(0.98 0.008 220);
+  --ice: oklch(0.86 0.09 220);
+  --ice-deep: oklch(0.55 0.13 230);
+  --emerald: oklch(0.62 0.15 158);
+  --forest: oklch(0.32 0.06 160);
+  --charcoal: oklch(0.14 0.02 240);
+  --sunset: oklch(0.74 0.18 45);
+  --sunset-glow: oklch(0.82 0.16 60);
+
+  /* Signature gradients */
+  --gradient-aurora: radial-gradient(
+      120% 80% at 10% 10%,
+      color-mix(in oklab, var(--ice) 40%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      120% 80% at 90% 20%,
+      color-mix(in oklab, var(--emerald) 35%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      120% 80% at 50% 100%,
+      color-mix(in oklab, var(--sunset) 30%, transparent) 0%,
+      transparent 60%
+    );
+  --gradient-hero-sky: linear-gradient(
+    180deg,
+    oklch(0.14 0.03 245) 0%,
+    oklch(0.22 0.06 250) 35%,
+    oklch(0.35 0.09 265) 60%,
+    oklch(0.55 0.12 40) 88%,
+    oklch(0.72 0.16 55) 100%
+  );
+  --gradient-ice: linear-gradient(135deg, var(--ice) 0%, var(--ice-deep) 100%);
+  --gradient-sunset: linear-gradient(135deg, var(--sunset-glow) 0%, var(--sunset) 60%, oklch(0.5 0.2 20) 100%);
+  --gradient-emerald: linear-gradient(135deg, var(--emerald) 0%, var(--forest) 100%);
+  --gradient-frost: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--snow) 18%, transparent) 0%,
+    color-mix(in oklab, var(--ice) 8%, transparent) 100%
+  );
+
+  /* Signature shadows / glows */
+  --shadow-glow-ice: 0 0 40px -8px color-mix(in oklab, var(--ice) 60%, transparent),
+    0 0 80px -20px color-mix(in oklab, var(--ice-deep) 40%, transparent);
+  --shadow-glow-sunset: 0 0 40px -8px color-mix(in oklab, var(--sunset) 55%, transparent),
+    0 0 80px -20px color-mix(in oklab, var(--sunset-glow) 40%, transparent);
+  --shadow-elevate: 0 20px 60px -20px oklch(0 0 0 / 0.5), 0 2px 6px oklch(0 0 0 / 0.3);
+  --shadow-card: 0 1px 0 0 color-mix(in oklab, var(--snow) 12%, transparent) inset,
+    0 30px 60px -30px oklch(0 0 0 / 0.7);
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* We ship dark by default; keep .dark identical so shadcn dark-scoped utils behave. */
+.dark {
+  --background: oklch(0.16 0.025 240);
+  --foreground: oklch(0.98 0.008 220);
+  --card: oklch(0.2 0.03 240 / 0.6);
+  --card-foreground: oklch(0.98 0.008 220);
+  --popover: oklch(0.18 0.03 240);
+  --popover-foreground: oklch(0.98 0.008 220);
+  --primary: oklch(0.82 0.11 220);
+  --primary-foreground: oklch(0.16 0.025 240);
+  --secondary: oklch(0.58 0.13 158);
+  --secondary-foreground: oklch(0.98 0.008 220);
+  --muted: oklch(0.28 0.02 240);
+  --muted-foreground: oklch(0.72 0.02 220);
+  --accent: oklch(0.72 0.16 45);
+  --accent-foreground: oklch(0.16 0.025 240);
+  --destructive: oklch(0.62 0.22 27);
+  --destructive-foreground: oklch(0.98 0.008 220);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.82 0.11 220 / 60%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--ice) 40%, transparent);
+    color: var(--snow);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--ice) 30%, transparent);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--ice) 50%, transparent);
+  }
+}
+
+/* ————————————— Utilities ————————————— */
+
+@utility glass {
+  background: color-mix(in oklab, var(--snow) 6%, transparent);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--snow) 12%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+@utility glass-strong {
+  background: color-mix(in oklab, var(--snow) 10%, transparent);
+  backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid color-mix(in oklab, var(--snow) 18%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+@utility glow-ice {
+  box-shadow: var(--shadow-glow-ice);
+}
+
+@utility glow-sunset {
+  box-shadow: var(--shadow-glow-sunset);
+}
+
+@utility text-gradient-ice {
+  background: var(--gradient-ice);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-sunset {
+  background: var(--gradient-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-aurora {
+  background: var(--gradient-aurora);
+}
+
+@utility bg-hero-sky {
+  background: var(--gradient-hero-sky);
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+/* ————————————— Keyframes ————————————— */
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes drift-x {
+  0% { transform: translateX(-8%); }
+  100% { transform: translateX(108%); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes aurora {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); opacity: 0.9; }
+  50% { transform: translate3d(2%, -1%, 0) scale(1.05); opacity: 1; }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes snowfall {
+  0% { transform: translate3d(0, -10vh, 0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(20px, 110vh, 0); opacity: 0; }
+}
+
+@utility animate-float-y { animation: float-y 6s ease-in-out infinite; }
+@utility animate-aurora { animation: aurora 14s ease-in-out infinite; }
+@utility animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
